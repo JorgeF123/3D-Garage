@@ -1,0 +1,186 @@
+
+nav {
+	background: transparent;
+	background-color: transparent;
+	backdrop-filter: none;
+	margin: 0;
+	padding: 1.5rem 0 0 0;
+	position: relative;
+	z-index: 100;
+}
+
+nav header {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+header h1 {
+	color: #00ffff;
+	font-size: 1.5rem;
+	margin: 0;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	text-align: center;
+	text-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+}
+
+body {
+	background: linear-gradient(#000011, #001a2e);
+	min-height: 100vh;
+	background-attachment: fixed;
+	margin: 0;
+	padding: 0;
+}
+
+main, section {
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100vh - 200px);
+}
+
+section {
+	flex: 1;
+}
+
+
+@keyframes shimmer {
+	0%, 100% {
+		filter: drop-shadow(0 0 8px rgba(0, 255, 255, 0.4));
+	}
+	50% {
+		filter: drop-shadow(0 0 12px rgba(64, 224, 255, 0.6));
+	}
+}
+
+.card {
+	width: 100%;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
+
+.card-car-container {
+    width: 100%;
+    height: 600px;
+    background: linear-gradient(135deg, rgba(0, 0, 17, 0.8), rgba(10, 10, 26, 0.8));
+    border-radius: 0;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-car-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card-car-container model-viewer {
+    width: 100%;
+    height: 100%;
+    --poster-color: transparent;
+    --progress-bar-color: transparent;
+    --progress-mask: none;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+    position: relative;
+    z-index: 2;
+}
+
+.card-car-container model-viewer::part(default-progress-bar) {
+    display: none;
+}
+
+.card-car-container model-viewer::part(default-ar-button) {
+    background-color: rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    border: 1px solid rgba(0, 255, 255, 0.5);
+}
+
+.card-car-container model-viewer::part(default-ar-button):hover {
+    background-color: rgba(0, 255, 255, 0.3);
+}
+
+.car-selector {
+    padding: 2rem;
+    margin-top: 5px;
+    text-align: center;
+}
+
+
+
+.car-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.car-btn {
+    padding: 0.75rem 1.5rem;
+    background: rgba(0, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 8px;
+    color: #00ffff;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.car-btn:hover {
+    background: rgba(0, 255, 255, 0.2);
+    border-color: rgba(0, 255, 255, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 255, 255, 0.3);
+}
+
+.car-btn.active {
+    background: rgba(64, 224, 255, 0.25);
+    border-color: rgba(64, 224, 255, 0.7);
+    box-shadow: 0 0 20px rgba(64, 224, 255, 0.5);
+    font-weight: 600;
+    color: #40e0ff;
+}
+
+.card-content {
+    padding: 2.0rem;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    margin-top: auto;
+}
+
+.card-content h3 {
+    color: #00ffff;
+    font-size: 1.8rem;
+    margin: 0 0 0.5rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+}
+
+.card-content p {
+    color: rgba(64, 224, 255, 0.8);
+    font-size: 1rem;
+    margin: 0;
+}

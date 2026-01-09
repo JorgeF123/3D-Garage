@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Garage</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap" rel="stylesheet">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+  </head>
+
+
+  <body>   
+    <nav>
+        <header><h1>Select a Car</h1></header>
+        <div class="car-selector">
+            <div class="car-buttons">
+                <button class="car-btn active" data-car="car/bmw_m3_g80_2025.glb" data-name="BMW M3 G80 2025">BMW M3 G80</button>
+                <button class="car-btn" data-car="car/bmw_m2_competition_grays_widebody.glb" data-name="BMW M2 Competition Widebody">BMW M2 Competition</button>
+                <button class="car-btn" data-car="car/bmw_m4_adro_bodykit.glb" data-name="BMW M4 ADRO Bodykit">BMW M4 ADRO</button>
+                <button class="car-btn" data-car="car/bmw_m5__the_carbon_storm.glb" data-name="BMW M5 Carbon Storm">BMW M5 Carbon Storm</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section>
+            <div class="card">
+                <div class="card-car-container">
+                    <model-viewer 
+                        id="car-viewer"
+                        src="car/bmw_m3_g80_2025.glb"
+                        alt="BMW M3 G80 2025"
+                        auto-rotate
+                        camera-controls
+                        interaction-policy="allow-when-focused"
+                        style="width: 100%; height: 400px;">
+                    </model-viewer>
+                </div>
+                <div class="card-content">
+                    <h3 id="car-name">BMW M3 G80</h3>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const carButtons = document.querySelectorAll('.car-btn');
+        const carViewer = document.getElementById('car-viewer');
+        const carName = document.getElementById('car-name');
+
+        carButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                carButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+               
+                // Update car model
+                const carPath = button.getAttribute('data-car');
+                const carTitle = button.getAttribute('data-name');
+                
+                carViewer.setAttribute('src', carPath);
+                carViewer.setAttribute('alt', carTitle);
+                carName.textContent = carTitle;
+            });
+        });
+    </script>
+
+
+     
+     
+     
+  </body>
+</html>
